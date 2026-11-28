@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: venue-inteligence-ia
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /ai/v1/health
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: AI_ENGINE_TIMEOUT_SEG
+        value: "2.5"
